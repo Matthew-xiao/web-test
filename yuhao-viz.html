@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>俞浩 · 追觅的方法论</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,700;0,7..72,900;1,7..72,300;1,7..72,700&family=Epilogue:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F9F6EF;
+      --bg-alt: #F0EBE0;
+      --bg-dark: #1C1917;
+      --text: #1A1613;
+      --text-mid: #5C5347;
+      --text-light: #9C9185;
+      --accent: #f3ad0d;
+      --accent-deep: #c08a00;
+      --accent-warm: #f3ad0d;
+      --white: #FDFCF9;
+      --border: #D9D0C4;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --space-2xl: 64px;
+      --space-3xl: 96px;
+      --space-4xl: 140px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::selection { background: var(--accent-deep); color: var(--white); }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Epilogue', 'Noto Sans SC', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(249, 246, 239, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-bottom-color: var(--border); }
+    .nav-logo {
+      font-family: 'Literata', serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      padding: var(--space-4xl) 48px var(--space-3xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-right: 1px solid var(--border);
+    }
+    .hero-right {
+      padding: var(--space-4xl) 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg-dark);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-headline {
+      font-family: 'Literata', serif;
+      font-size: clamp(3.2rem, 6vw, 6rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: var(--space-xl);
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-mid);
+      max-width: 38ch;
+      margin-bottom: var(--space-xl);
+      font-weight: 300;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+    .hero-stat {
+      background: var(--white);
+      padding: var(--space-lg) var(--space-xl);
+    }
+    .hero-stat-num {
+      font-family: 'Literata', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Hero right - quote */
+    .hero-quote-mark {
+      font-family: 'Literata', serif;
+      font-size: 8rem;
+      line-height: 0.5;
+      color: var(--accent);
+      opacity: 0.4;
+      font-weight: 900;
+      margin-bottom: var(--space-xl);
+    }
+    .hero-quote {
+      font-family: 'Literata', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--white);
+      font-style: italic;
+      margin-bottom: var(--space-xl);
+    }
+    .hero-quote-attr {
+      font-size: 0.82rem;
+      color: rgba(253,252,249,0.45);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .hero-bg-text {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      font-family: 'Literata', serif;
+      font-size: 18rem;
+      font-weight: 900;
+      color: rgba(217,79,30,0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── SECTION ── */
+    section { padding: var(--space-4xl) 48px; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::before { content: ''; display: block; width: 32px; height: 2px; background: var(--text-mid); }
+    .section-heading {
+      font-family: 'Literata', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      max-width: 18ch;
+      margin-bottom: var(--space-xl);
+    }
+    .section-heading em { font-style: italic; color: var(--accent); }
+
+    /* ── PERSONA ── */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .persona-main { background: var(--white); padding: var(--space-3xl); }
+    .persona-side { background: var(--bg-alt); padding: var(--space-3xl); }
+    .persona-bio {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: var(--space-xl);
+      max-width: 55ch;
+    }
+    .persona-bio strong { font-weight: 700; color: var(--text); }
+    .persona-traits {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .persona-trait {
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-md);
+    }
+    .persona-trait-name {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .persona-trait-desc {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    /* ── METHODOLOGY: 4 QUADRANTS ── */
+    .quadrants {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: var(--space-xl);
+    }
+    .quadrant {
+      background: var(--white);
+      padding: var(--space-xl);
+      position: relative;
+      transition: background 0.25s;
+    }
+    .quadrant:hover { background: var(--accent); }
+    .quadrant:hover .q-num,
+    .quadrant:hover .q-title,
+    .quadrant:hover .q-desc { color: var(--white); }
+    .quadrant:hover .q-num { opacity: 0.5; }
+    .quadrant-num {
+      font-family: 'Literata', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: var(--space-sm);
+      transition: color 0.25s;
+    }
+    .quadrant-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: var(--space-sm);
+      transition: color 0.25s;
+    }
+    .quadrant-desc {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      transition: color 0.25s;
+    }
+
+    /* ── N+1 ── */
+    .n-plus {
+      background: var(--bg-dark);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .n-plus-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .n-formula {
+      font-family: 'Literata', serif;
+      font-size: clamp(5rem, 10vw, 10rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .n-letter { color: var(--white); }
+    .plus-sign {
+      color: var(--accent-warm);
+      font-size: 0.7em;
+      font-style: italic;
+    }
+    .one-letter { color: var(--accent); }
+    .n-content {}
+    .n-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(253,252,249,0.6);
+      font-weight: 300;
+      margin-bottom: var(--space-xl);
+      max-width: 42ch;
+    }
+    .n-example {
+      border-top: 1px solid rgba(253,252,249,0.12);
+      padding-top: var(--space-lg);
+    }
+    .n-example-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-sm);
+    }
+    .n-example-text {
+      font-size: 0.95rem;
+      color: rgba(253,252,249,0.75);
+      line-height: 1.6;
+    }
+    .n-bg {
+      position: absolute;
+      right: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Literata', serif;
+      font-size: 30rem;
+      font-weight: 900;
+      color: rgba(217,79,30,0.05);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ── BRAND LADDER ── */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: var(--space-xl);
+    }
+    .brand-col {
+      background: var(--white);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .brand-col:hover { background: var(--accent); }
+    .brand-col:hover .brand-letter,
+    .brand-col:hover .brand-name,
+    .brand-col:hover .brand-pct { color: var(--white); }
+    .brand-col:hover .brand-samples { color: rgba(255,255,255,0.6); }
+    .brand-letter {
+      font-family: 'Literata', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: var(--space-sm);
+      transition: color 0.2s;
+    }
+    .brand-pct {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-mid);
+      margin-bottom: var(--space-sm);
+      transition: color 0.2s;
+    }
+    .brand-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: var(--space-sm);
+      transition: color 0.2s;
+    }
+    .brand-samples {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      line-height: 1.5;
+      transition: color 0.2s;
+    }
+
+    /* ── MIX / INSIGHT ── */
+    .mix-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .mix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+      margin-top: var(--space-xl);
+    }
+    .mix-item {
+      background: var(--white);
+      padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+      position: relative;
+    }
+    .mix-item-num {
+      font-family: 'Literata', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: var(--space-lg);
+    }
+    .mix-item-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: var(--space-sm);
+    }
+    .mix-item-desc {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+    .mix-conclusion {
+      margin-top: var(--space-2xl);
+      padding: var(--space-xl);
+      background: var(--accent);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .mix-conclusion-icon {
+      font-size: 3rem;
+      line-height: 1;
+    }
+    .mix-conclusion-text {
+      font-family: 'Literata', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: var(--space-3xl);
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: var(--space-2xl);
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: calc(-1 * var(--space-3xl) - 5px);
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .timeline-year {
+      font-family: 'Literata', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .timeline-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      max-width: 50ch;
+    }
+
+    /* ── BUSINESS CARDS ── */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: var(--space-xl);
+    }
+    .biz-card {
+      background: var(--white);
+      padding: var(--space-xl);
+      transition: background 0.2s;
+    }
+    .biz-card:hover { background: var(--bg-dark); }
+    .biz-card:hover .biz-title,
+    .biz-card:hover .biz-desc { color: var(--white); }
+    .biz-card:hover .biz-num { color: var(--accent); }
+    .biz-num {
+      font-family: 'Literata', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: var(--space-md);
+      transition: color 0.2s;
+    }
+    .biz-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: var(--space-sm);
+      transition: color 0.2s;
+    }
+    .biz-desc {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      transition: color 0.2s;
+    }
+
+    /* ── PHILOSOPHY QUOTE ── */
+    .big-quote {
+      background: var(--accent);
+      color: var(--white);
+      padding: var(--space-4xl) 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .big-quote blockquote {
+      font-family: 'Literata', serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.3;
+      max-width: 22ch;
+      margin: 0 auto var(--space-xl);
+    }
+    .big-quote cite {
+      font-size: 0.82rem;
+      font-style: normal;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+    .big-quote-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Literata', serif;
+      font-size: 20rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: var(--space-xl) 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-left {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+    .footer-right {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: var(--space-3xl) 24px; }
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .hero-left { border-right: none; border-bottom: 1px solid var(--border); padding: var(--space-3xl) 24px; }
+      .hero-right { padding: var(--space-3xl) 24px; }
+      .persona-grid { grid-template-columns: 1fr; }
+      .n-plus-inner { grid-template-columns: 1fr; gap: 40px; }
+      .n-formula { font-size: 5rem; }
+      .quadrants { grid-template-columns: 1fr 1fr; }
+      .brand-grid { grid-template-columns: repeat(3, 1fr); }
+      .mix-grid { grid-template-columns: 1fr; }
+      .biz-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .quadrants { grid-template-columns: 1fr; }
+      .brand-grid { grid-template-columns: repeat(2, 1fr); }
+      .biz-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-logo">追<span>觅</span>方法论</div>
+    <ul class="nav-links">
+      <li><a href="#persona">人物</a></li>
+      <li><a href="#method">方法论</a></li>
+      <li><a href="#n-plus">N+1</a></li>
+      <li><a href="#brand">品牌</a></li>
+      <li><a href="#growth">扩张</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow reveal">追觅创始人 · 俞浩</div>
+      <h1 class="hero-headline reveal reveal-delay-1">
+        假定世界<br><em>不可知</em>
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        从百万亿公司到为人类探索边界——物理学家俞浩想讲一套什么逻辑？
+      </p>
+      <div class="hero-stats reveal reveal-delay-3">
+        <div class="hero-stat">
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">年均增速</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">20%+</div>
+          <div class="hero-stat-label">全球净利率</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">7000+</div>
+          <div class="hero-stat-label">全球门店</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">200亿</div>
+          <div class="hero-stat-label">基金规模</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-quote-mark">"</div>
+      <blockquote class="hero-quote">
+        我们假定世界是混沌的，它千变万化，不确定性无法消除。所以我们希望寻找一种方法，让这些概率经过组合后，获得比传统方法高得多的成功率。
+      </blockquote>
+      <div class="hero-quote-attr">— 俞浩，[[晚点]]专访，2026</div>
+      <div class="hero-bg-text">∞</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PERSONA -->
+  <section id="persona">
+    <div class="persona-grid">
+      <div class="persona-main">
+        <div class="section-label reveal">人物</div>
+        <h2 class="section-heading reveal reveal-delay-1">
+          俞浩
+        </h2>
+        <p class="persona-bio reveal reveal-delay-2">
+          <strong>俞浩</strong>，1987年生，江苏南通。物理竞赛保送清华航空航天系，曾想成为物理学家，研究生阶段研究湍流后放弃，转向工程与制造。2017年创办追觅，从高速数字马达切入小米生态链。
+        </p>
+        <p class="persona-bio reveal reveal-delay-2">
+          他的表达充满张力——两分钟内可以从火锅底料谈到生物演化。有人说他<strong>疯狂</strong>，有人说他<strong>不长远理性</strong>，也有人认为他极度理性。昆仑万维周亚辉说："<strong>中国就需要这样的狂人企业家。</strong>"
+        </p>
+        <p class="persona-bio reveal reveal-delay-3">
+          俞浩自己说："<strong>我厌恶风险，我不喜欢赌。</strong>" 同时做米家和自主品牌，不押注单一品类，主营业务稳定盈利——这就是他所谓的"极度理性"。
+        </p>
+      </div>
+      <div class="persona-side reveal reveal-delay-2">
+        <div class="persona-traits">
+          <div class="persona-trait">
+            <div class="persona-trait-name">核心假设</div>
+            <div class="persona-trait-desc">世界不可知，消除不确定性是错误方向，组合概率才是正解</div>
+          </div>
+          <div class="persona-trait">
+            <div class="persona-trait-name">思维模型</div>
+            <div class="persona-trait-desc">物理学家的还原论抽象，把商业规律公式化</div>
+          </div>
+          <div class="persona-trait">
+            <div class="persona-trait-name">终极愿景</div>
+            <div class="persona-trait-desc">百万亿美元公司，为人类探索边界</div>
+          </div>
+          <div class="persona-trait">
+            <div class="persona-trait-name">死亡观</div>
+            <div class="persona-trait-desc">科达创始人式——桌上留字："我在这个世界上的任务完成了，我走了。"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- METHODOLOGY: 4 QUADRANTS -->
+  <section id="method">
+    <div class="section-label reveal">方法论</div>
+    <h2 class="section-heading reveal reveal-delay-1">
+      四象限<br>创新<em>决策框架</em>
+    </h2>
+    <p class="persona-bio reveal reveal-delay-2" style="max-width:52ch;">
+      大多数人以为自己在创新，其实走的是行业头部公司早就试过、并且失败的路径。真正高效的做法：<strong>继承行业知识（N），避开失败路径，在此基础上做增量（+1）</strong>。
+    </p>
+
+    <div class="quadrants reveal reveal-delay-2">
+      <div class="quadrant">
+        <div class="quadrant-num">01</div>
+        <div class="quadrant-title">学习头部</div>
+        <div class="quadrant-desc">行业最成功的公司在做什么——学习既有知识，做创新做增量</div>
+      </div>
+      <div class="quadrant">
+        <div class="quadrant-num">02</div>
+        <div class="quadrant-title">借鉴/避开</div>
+        <div class="quadrant-desc">行业内的创新公司在做什么——借鉴或绕开已知的死路</div>
+      </div>
+      <div class="quadrant">
+        <div class="quadrant-num">03</div>
+        <div class="quadrant-title">跨行业移植</div>
+        <div class="quadrant-desc">把别的赛道里验证过的有效招数拿过来试——降维打击</div>
+      </div>
+      <div class="quadrant">
+        <div class="quadrant-num">04</div>
+        <div class="quadrant-title">第一性原理</div>
+        <div class="quadrant-desc">从需求出发重新思考——成功率万分之一，但要有</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- N+1 SECTION -->
+  <section class="n-plus" id="n-plus">
+    <div class="n-bg">N+1</div>
+    <div class="n-plus-inner">
+      <div class="n-formula reveal">
+        <span class="n-letter">N</span>
+        <span class="plus-sign">+</span>
+        <span class="one-letter">1</span>
+      </div>
+      <div class="n-content">
+        <div class="section-label reveal" style="color: var(--text-light);">核心理念</div>
+        <h2 class="section-heading reveal reveal-delay-1" style="color:var(--white);">
+          不做颠覆，<br>做<em>有效增量</em>
+        </h2>
+        <p class="n-desc reveal reveal-delay-2">
+          传统"颠覆式创新"成功率万分之一。俞浩的方法是：在成熟行业（N）上继承一切，只在单点做真正的增量（+1）。需求已验证，供应链现成——成功率远高于从零发明。
+        </p>
+        <div class="n-example reveal reveal-delay-3">
+          <div class="n-example-label">案例：割草机器人</div>
+          <p class="n-example-text">
+            预判车用激光雷达会降价，率先把它用在割草机上——解决了行业最大的边界感知难题。<br>
+            别人卖 499 美元，追觅定价 1999 美元，卖爆。投入仅 5000 万。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BRAND LADDER -->
+  <section id="brand">
+    <div class="section-label reveal">高端化</div>
+    <h2 class="section-heading reveal reveal-delay-1">
+      S A B C D<br><em>品牌五层</em>
+    </h2>
+    <p class="persona-bio reveal reveal-delay-2" style="max-width:52ch;">
+      所有品牌可分为五层，像原子的电子轨道一样清晰。<strong>每升一级，利润翻倍</strong>——C级 10%，A级 30%，S级 40%以上。
+    </p>
+
+    <div class="brand-grid reveal reveal-delay-2">
+      <div class="brand-col">
+        <div class="brand-letter">S</div>
+        <div class="brand-pct">利润率 40%+</div>
+        <div class="brand-name">顶级</div>
+        <div class="brand-samples">劳斯莱斯<br>爱马仕 · 迪奥</div>
+      </div>
+      <div class="brand-col">
+        <div class="brand-letter">A</div>
+        <div class="brand-pct">利润率 30%</div>
+        <div class="brand-name">高端</div>
+        <div class="brand-samples">保时捷<br>加拿大鹅</div>
+      </div>
+      <div class="brand-col">
+        <div class="brand-letter">B</div>
+        <div class="brand-pct">利润率 20%</div>
+        <div class="brand-name">中高端</div>
+        <div class="brand-samples">奔驰<br>Lululemon</div>
+      </div>
+      <div class="brand-col">
+        <div class="brand-letter">C</div>
+        <div class="brand-pct">利润率 10%</div>
+        <div class="brand-name">主流</div>
+        <div class="brand-samples">丰田<br>优衣库</div>
+      </div>
+      <div class="brand-col">
+        <div class="brand-letter">D</div>
+        <div class="brand-pct">利润更低</div>
+        <div class="brand-name">低端</div>
+        <div class="brand-samples">五菱宏光<br>白牌产品</div>
+      </div>
+    </div>
+
+    <p class="persona-bio reveal reveal-delay-3" style="max-width:52ch; margin-top: var(--space-xl);">
+      俞浩的策略：<strong>定价要比行业最好的产品还贵 10%</strong>。不是凭空涨价——高定价带来高成本空间：雇更好的人、进更好的商场、做领导者该做的事。
+    </p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MIX SECTION -->
+  <section class="mix-section" id="insight">
+    <div class="section-label reveal">顿悟</div>
+    <h2 class="section-heading reveal reveal-delay-1">
+      创新是<br><em>Mix</em>
+    </h2>
+
+    <div class="mix-grid reveal reveal-delay-2">
+      <div class="mix-item">
+        <div class="mix-item-num">I</div>
+        <div class="mix-item-title">欧洲设计</div>
+        <div class="mix-item-desc">简洁、轻盈、留白——乔布斯从欧洲学到的形式语言</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-item-num">II</div>
+        <div class="mix-item-title">日本精密</div>
+        <div class="mix-item-desc">极致工艺、匠人精神、对细节的偏执——制造业的精髓</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-item-num">III</div>
+        <div class="mix-item-title">禅修清空</div>
+        <div class="mix-item-desc">"清空自己"才能接收新东西——放下预设，拥抱混沌</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-item-num">IV</div>
+        <div class="mix-item-title">美国技术</div>
+        <div class="mix-item-desc">工程能力、规模化、商业化——把东西做出来的硬功夫</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-item-num">V</div>
+        <div class="mix-item-title">中国制造</div>
+        <div class="mix-item-desc">供应链纵深、迭代速度、成本效率——全球化扩张的底气</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-item-num">VI</div>
+        <div class="mix-item-title">俞浩 Mix</div>
+        <div class="mix-item-desc">在硅谷寺庙顿悟：马斯克缺一块东方文化和中国制造，他可以补上</div>
+      </div>
+    </div>
+
+    <div class="mix-conclusion reveal reveal-delay-3">
+      <div class="mix-conclusion-icon">→</div>
+      <div class="mix-conclusion-text">
+        那天，我决定造车——卖得比特斯拉贵。因为马斯克的内核缺一块，我们可以补上。
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPANSION: BUSINESS LINES -->
+  <section id="growth">
+    <div class="section-label reveal">扩张版图</div>
+    <h2 class="section-heading reveal reveal-delay-1">
+      从扫地机到<br><em>一切</em>
+    </h2>
+
+    <div class="biz-grid reveal reveal-delay-2">
+      <div class="biz-card">
+        <div class="biz-num">01</div>
+        <div class="biz-title">清洁主业</div>
+        <div class="biz-desc">扫地机、洗地机、吸尘器、吹风机——全球第三，每年 100% 增速</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num">02</div>
+        <div class="biz-title">割草机器人</div>
+        <div class="biz-desc">激光雷达感知，1999 美元反而卖爆——仅投入 5000 万</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num">03</div>
+        <div class="biz-title">大家电</div>
+        <div class="biz-desc">对标三星，主打高端全球化——美的 400 亿净利，格力 200 亿</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num">04</div>
+        <div class="biz-title">手机</div>
+        <div class="biz-desc">规划超越苹果、三星——2025 年团队已达数百人规模</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num">05</div>
+        <div class="biz-title">汽车</div>
+        <div class="biz-desc">造最快纯电车——2025 年行业低谷切入，100-300 亿预算，5 年分批投入</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num">06</div>
+        <div class="biz-title">小行星探索</div>
+        <div class="biz-desc">为人类探索边界——"美国人做很对，中国人做很狂？"</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="section-label reveal">时间线</div>
+    <h2 class="section-heading reveal reveal-delay-1">
+      从清华到<br><em>百万亿</em>
+    </h2>
+
+    <div class="timeline reveal reveal-delay-2">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2011</div>
+        <div class="timeline-title">组建"天空工场"</div>
+        <div class="timeline-desc">清华校内追求极致技术，从四旋翼做到三旋翼、二旋翼——技术上很酷，商业化失败</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2017</div>
+        <div class="timeline-title">创办追觅</div>
+        <div class="timeline-desc">从高速数字马达切入小米生态链——生态链第 100 家</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2017-2020</div>
+        <div class="timeline-title">三年逆袭第一</div>
+        <div class="timeline-desc">从生态链最后一名做到第一名——同时做好代工、自品牌、海外三件事</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2022</div>
+        <div class="timeline-title">提出万亿愿景</div>
+        <div class="timeline-desc">在清洁赛道证明方法论后，开始多元化扩张</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2024</div>
+        <div class="timeline-title">提出百万亿愿景</div>
+        <div class="timeline-desc">AI+物理世界 = 100 倍生产力提升，对应百万亿美元企业</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">造车启动</div>
+        <div class="timeline-desc">行业低谷切入，100-300 亿预算，汽车团队 800 人——用 N+1 造更快、更贵的纯电车</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIG QUOTE -->
+  <div class="big-quote">
+    <div class="big-quote-bg">∞</div>
+    <blockquote class="reveal">
+      "我觉得企业的控制权没有那么重要，让社会资源参与更重要。"
+    </blockquote>
+    <cite class="reveal reveal-delay-1">— 俞浩</cite>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">数据来源：[[晚点]] 2026年4月20日专访《对话追觅俞浩：我的真实世界》</div>
+    <div class="footer-right">追觅方法论 · 俞浩</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
